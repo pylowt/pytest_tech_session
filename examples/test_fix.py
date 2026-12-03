@@ -1,3 +1,5 @@
+import tempfile
+
 import pytest
 
 
@@ -16,5 +18,14 @@ def thing():
     resource.destroy()  # Tear down
 
 
-def test_thing_is_active(thing):
+def test_thing_is_active(thing, temporary_dir):
+    print(temporary_dir)
     assert thing.is_active
+
+
+
+@pytest.fixture
+def temporary_dir():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        # return tmpdir
+        yield tmpdir

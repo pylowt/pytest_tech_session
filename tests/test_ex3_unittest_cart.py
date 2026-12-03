@@ -1,9 +1,8 @@
-"""Exercise 3: migrate TestCase setup, assertions, subtests and exceptions."""
-
 import unittest
 
 from cart import ShoppingCart
 
+# Exercise 3: migrate TestCase setup, assertions, subtests and exceptions.
 
 class TestShoppingCart(unittest.TestCase):
     def setUp(self):

@@ -1,6 +1,6 @@
 from cart import ShoppingCart
 
-# Create fixture and parametrization to only have one test
+# Create fixture and use parametrization to only have one test
 
 def test_coffee_total():
     cart = ShoppingCart({"coffee": 350, "tea": 200})

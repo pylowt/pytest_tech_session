@@ -7,11 +7,9 @@ from cart import ShoppingCart
 def receipt(tmp_path):
     stream = (tmp_path / "receipt.txt").open("w+", encoding="utf-8")
     print("SETUP: receipt opened")
-    try:
-        yield stream
-    finally:
-        stream.close()
-        print(f"TEARDOWN: receipt closed={stream.closed}")
+    yield stream
+    stream.close()
+    print(f"TEARDOWN: receipt closed={stream.closed}")
 
 
 def test_writing_a_receipt(receipt):

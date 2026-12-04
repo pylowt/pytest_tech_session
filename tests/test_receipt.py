@@ -1,4 +1,4 @@
-from cart import ShoppingCart
+from examples.cart import ShoppingCart
 
 
 def test_receipt_contains_total(tmp_path):
@@ -8,7 +8,7 @@ def test_receipt_contains_total(tmp_path):
     receipt = (tmp_path / "receipt.txt").open("w+", encoding="utf-8")
     print("SETUP: receipt opened")
     try:
-        receipt.write(f"Total: {cart.total()}p\n")
+        receipt.write(f"Total: {cart.total_value()}p\n")
         receipt.seek(0)
         assert receipt.read() == "Total: 550p\n"
     finally:

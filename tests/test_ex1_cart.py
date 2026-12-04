@@ -1,4 +1,4 @@
-from cart import ShoppingCart
+from examples.cart import ShoppingCart
 
 # Exercise 1: Create one fixture to simplify the cart instantiation across the tests
 
@@ -6,7 +6,7 @@ def test_empty_cart():
     prices = {"coffee": 350, "tea": 200}
     cart = ShoppingCart(prices)
 
-    assert cart.total() == 0
+    assert cart.total_value() == 0
 
 
 def test_add_coffee():
@@ -15,7 +15,7 @@ def test_add_coffee():
 
     cart.add("coffee")
 
-    assert cart.total() == 350
+    assert cart.total_value() == 350
 
 
 def test_add_mixed_products():
@@ -25,7 +25,7 @@ def test_add_mixed_products():
     cart.add("coffee")
     cart.add("tea")
 
-    assert cart.total() == 550
+    assert cart.total_value() == 550
 
 
 def test_cart_uses_the_supplied_prices():
@@ -35,4 +35,4 @@ def test_cart_uses_the_supplied_prices():
     cart.add("coffee")
     prices["coffee"] = 400
 
-    assert cart.total() == 400
+    assert cart.total_value() == 400
